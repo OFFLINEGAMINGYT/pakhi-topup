@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
 <header class="topbar"><div class="topbar-in">
   <a class="logo" href="#">🐦 Pakhi <span>Top Up</span></a>
   <nav>
-    <a href="#order">টপ আপ</a><a href="#how">কীভাবে অর্ডার করবে</a><a href="#faq">জিজ্ঞাসা</a>
+    <a href="#order">টপ আপ</a><a href="#how">কীভাবে অর্ডার করবে</a>
     <a class="support" id="supportBtn" href="#" target="_blank" rel="noopener">💬 সাপোর্ট</a>
   </nav>
 </div></header>
@@ -129,9 +129,9 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
           </div>
           <div class="pay ng" id="payNagad">
             <b>🧡 Nagad (Personal)</b>
-            <div class="no" id="nagadNum">01XXXXXXXXX</div>
-            <small>Nagad অ্যাপ খুলে Send Money করো (নম্বর শীঘ্রই বসানো হবে)</small><br>
-            <button class="copy" type="button" data-copy="01XXXXXXXXX">নম্বর কপি করো</button>
+            <div class="no" id="nagadNum">01844339609</div>
+            <small>Nagad অ্যাপ খুলে Send Money করো</small><br>
+            <button class="copy" type="button" data-copy="01844339609">নম্বর কপি করো</button>
           </div>
         </div>
         <label for="trxid">টাকা পাঠানোর পর Transaction ID (TrxID) বসাও</label>
@@ -148,9 +148,8 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
       <div class="row"><span>পেমেন্ট</span><b id="sumPay">bKash</b></div>
       <div class="row"><span>TrxID</span><b id="sumTrx">—</b></div>
       <div class="row total"><span>মোট</span><b id="sumTotal">৳0</b></div>
-      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp-এ অর্ডার পাঠাও</a>
-      <button class="btn btn-copy" id="copyBtn" type="button">📋 অর্ডার মেসেজ কপি করো</button>
-      <textarea id="msg" readonly></textarea>
+      <button class="btn btn-wa" id="confirmBtn" type="button">✅ অর্ডার নিশ্চিত করো</button>
+      <div id="successBox" class="verify" style="display:none;margin-top:14px"></div>
     </aside>
   </div>
 
@@ -160,17 +159,8 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
       <div class="mini"><b>1️⃣ UID দাও</b>গেমের প্রোফাইল থেকে Player UID কপি করে বসাও, নাম মিলিয়ে নাও।</div>
       <div class="mini"><b>2️⃣ প্যাকেজ বেছে নাও</b>তোমার দরকারি ডায়মন্ড প্যাকেজে ক্লিক করো।</div>
       <div class="mini"><b>3️⃣ Send Money করো</b>bKash অথবা Nagad নম্বরে প্যাকেজের টাকা Send Money করো।</div>
-      <div class="mini"><b>4️⃣ TrxID বসিয়ে অর্ডার পাঠাও</b>Transaction ID বসিয়ে WhatsApp-এ অর্ডার পাঠাও। নিশ্চিত হলেই ডায়মন্ড পৌঁছে যাবে।</div>
+      <div class="mini"><b>4️⃣ TrxID বসিয়ে অর্ডার নিশ্চিত করো</b>Transaction ID বসিয়ে অর্ডার নিশ্চিত করো। নিশ্চিত হলেই ডায়মন্ড পৌঁছে যাবে।</div>
     </div>
-  </section>
-
-  <section class="block" id="faq">
-    <h2>❓ সাধারণ জিজ্ঞাসা</h2>
-    <details><summary>UID কোথায় পাবো?</summary><p>Free Fire খুলে লবির উপরে বামদিকে তোমার প্রোফাইলে চাপ দাও। নামের নিচে যে নম্বরটা আছে, সেটাই UID।</p></details>
-    <details><summary>পাসওয়ার্ড লাগবে কি?</summary><p>না। শুধু UID লাগবে। পাসওয়ার্ড, Facebook/Google লগইন বা OTP কেউ চাইলে দিও না।</p></details>
-    <details><summary>কীভাবে পেমেন্ট করবো?</summary><p>bKash (Personal) 01844339609 নম্বরে Send Money করো, তারপর TrxID বসিয়ে অর্ডার পাঠাও। Nagad নম্বর শীঘ্রই বসানো হবে।</p></details>
-    <details><summary>ভুল UID দিলে কী হবে?</summary><p>ডায়মন্ড ভুল অ্যাকাউন্টে চলে যেতে পারে এবং ফেরত আনা কঠিন। তাই অর্ডারের আগে UID দুইবার মিলিয়ে নাও।</p></details>
-    <details><summary>ডায়মন্ড পেতে কতক্ষণ লাগবে?</summary><p>পেমেন্ট নিশ্চিত হওয়ার পর সাধারণত দ্রুত পৌঁছে যায়। ব্যস্ত সময়ে একটু দেরি হতে পারে — অর্ডার মেসেজে জানিয়ে দেওয়া হবে।</p></details>
   </section>
 </main>
 
@@ -185,7 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
 var OWNER = {
   whatsapp: "8801844339609",
   bkash: "01844339609",
-  nagad: "01XXXXXXXXX"
+  nagad: "01844339609"
 };
 // দাম উদাহরণ (BDT)
 var PACKAGES = [
@@ -251,10 +241,6 @@ function update(){
   document.getElementById('sumPay').textContent=payMethod;
   document.getElementById('sumTrx').textContent=trx||'—';
   document.getElementById('sumTotal').textContent='৳'+(sel?sel.p:0);
-  var t=orderText();
-  document.getElementById('msg').value=t;
-  var link='https://wa.me/'+OWNER.whatsapp+'?text='+encodeURIComponent(t);
-  document.getElementById('waBtn').href=link;
   document.getElementById('supportBtn').href='https://wa.me/'+OWNER.whatsapp;
 }
 ['uid','trxid'].forEach(function(id){
@@ -275,8 +261,18 @@ function copyText(text){
     document.execCommand('copy');document.body.removeChild(ta);toast();
   }
 }
-document.getElementById('copyBtn').onclick=function(){
-  copyText(document.getElementById('msg').value);
+document.getElementById('confirmBtn').onclick=function(){
+  var uid=document.getElementById('uid').value.trim();
+  var trx=document.getElementById('trxid').value.trim();
+  var box=document.getElementById('successBox');
+  box.style.display='block';
+  if(!uid||!sel||!trx){
+    box.className='verify';
+    box.textContent='⚠️ আগে UID, প্যাকেজ আর TrxID সব বসাও।';
+    return;
+  }
+  box.className='verify ok';
+  box.innerHTML='✅ অর্ডার নিশ্চিত হয়েছে!<br>UID: '+uid+'<br>প্যাকেজ: '+(sel.name||(sel.d+' Diamond'))+' — ৳'+sel.p+'<br>পেমেন্ট: '+payMethod+'<br>TrxID: '+trx+'<br>পেমেন্ট যাচাই হলেই ডায়মন্ড পৌঁছে যাবে।';
 };
 document.querySelectorAll('[data-copy]').forEach(function(btn){
   btn.onclick=function(e){e.stopPropagation();copyText(btn.getAttribute('data-copy'));};
