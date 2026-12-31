@@ -78,6 +78,22 @@ details p{color:var(--mut);margin-top:9px;line-height:1.7}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-align:center;color:var(--mut);line-height:1.9}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--acc);color:#04120a;font-weight:900;padding:12px 22px;border-radius:999px;transition:.25s;opacity:0;z-index:99}
 .toast.show{transform:translate(-50%,0);opacity:1}
+
+.price-btn{margin-top:18px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#111827;border:0;padding:13px 24px;border-radius:999px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(251,191,36,.35)}
+.price-btn:hover{filter:brightness(1.07)}
+.modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,.78);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.modal-head h2{font-size:26px}
+.modal-close{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);background:#0b1020;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.modal-sub{color:var(--mut);line-height:1.6;margin-bottom:16px}
+.price-section{font-size:18px;margin:18px 0 10px;color:var(--gold)}
+.price-list{display:grid;gap:9px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0b1020;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.price-row .name{font-weight:800}
+.price-row .amount{color:var(--gold);font-weight:900;font-size:18px;white-space:nowrap}
+.modal-note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:16px;text-align:center}
 </style>
 </head>
 <body>
@@ -94,6 +110,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
     <h1>Free Fire ডায়মন্ড<br><em>সহজে টপ আপ করো</em></h1>
     <p>শুধু তোমার Player UID দাও, প্যাকেজ বেছে নাও, bKash/Nagad-এ Send Money করে TrxID বসিয়ে অর্ডার পাঠাও। পাসওয়ার্ড লাগবে না।</p>
     <div class="badges"><span>⚡ দ্রুত ডেলিভারি</span><span>🔒 শুধু UID, পাসওয়ার্ড নয়</span><span>💳 bKash / Nagad</span><span>🇧🇩 বাংলাদেশ সার্ভার</span></div>
+    <button class="price-btn" id="priceBtn" type="button">💎 দাম দেখো</button>
   </section>
 
   <section class="game-card">
@@ -168,6 +185,21 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
   Pakhi Top Up — MD Sajib Mia<br>
   Made by MD Sajib Mia
 </footer>
+
+<div class="modal-overlay" id="priceModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
+    <div class="modal-head">
+      <h2 id="priceModalTitle">💎 Diamond-এর দাম</h2>
+      <button class="modal-close" id="priceClose" type="button" aria-label="বন্ধ করো">✕</button>
+    </div>
+    <p class="modal-sub">এত Diamond, এত টাকা — সব প্যাকেজের দাম একসঙ্গে দেখে নাও।</p>
+    <h3 class="price-section">💎 Diamond প্যাকেজ</h3>
+    <div class="price-list" id="diamondPriceList"></div>
+    <h3 class="price-section">👑 Membership প্যাকেজ</h3>
+    <div class="price-list" id="membershipPriceList"></div>
+    <p class="modal-note">পছন্দের প্যাকেজ বেছে নিয়ে UID ও TrxID দিয়ে অর্ডার করো।</p>
+  </div>
+</div>
 <div class="toast" id="toast">কপি হয়েছে ✅</div>
 
 <script>
@@ -302,6 +334,43 @@ document.getElementById('confirmBtn').onclick=function(){
 document.querySelectorAll('[data-copy]').forEach(function(btn){
   btn.onclick=function(e){e.stopPropagation();copyText(btn.getAttribute('data-copy'));};
 });
+
+// Price popup: PACKAGES থেকেই তালিকা তৈরি হয়, তাই দাম সবসময় মিলবে
+(function(){
+  var modal=document.getElementById('priceModal');
+  var diamondList=document.getElementById('diamondPriceList');
+  var membershipList=document.getElementById('membershipPriceList');
+  PACKAGES.forEach(function(pk){
+    var row=document.createElement('div');
+    row.className='price-row';
+    var name=document.createElement('span');
+    name.className='name';
+    name.textContent=(pk.icon||'💎')+' '+(pk.name||(pk.d+' Diamond'));
+    var amount=document.createElement('span');
+    amount.className='amount';
+    amount.textContent='৳'+pk.p;
+    row.appendChild(name); row.appendChild(amount);
+    (pk.name?membershipList:diamondList).appendChild(row);
+  });
+  function openPrice(){
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    document.getElementById('priceClose').focus();
+  }
+  function closePrice(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    document.getElementById('priceBtn').focus();
+  }
+  document.getElementById('priceBtn').onclick=openPrice;
+  document.getElementById('priceClose').onclick=closePrice;
+  modal.addEventListener('click',function(e){if(e.target===modal)closePrice();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('open'))closePrice();
+  });
+})();
 update();
 </script>
 </body>
