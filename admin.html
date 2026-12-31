@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Pakhi Top Up</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif}
+:root{--bg:#0b1020;--card:#151c33;--line:#263157;--txt:#eef2ff;--mut:#a7b3d6;--acc:#22c55e;--gold:#fbbf24;--amber:#f59e0b;--red:#ef4444}
+body{background:radial-gradient(circle at 90% 0,rgba(34,197,94,.16),transparent 34%),radial-gradient(circle at 0 20%,rgba(251,191,36,.10),transparent 30%),var(--bg);color:var(--txt);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px}
+.logo{font-size:22px;font-weight:900}.logo span{color:var(--acc)}
+nav{margin-left:auto;display:flex;gap:18px;font-size:15px;color:var(--mut);flex-wrap:wrap}
+nav a:hover{color:#fff}
+nav a.active{color:var(--gold);font-weight:900}
+.wrap{max-width:1100px;margin:auto;padding:26px 16px 50px}
+.head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.head h1{font-size:clamp(28px,5vw,42px)}
+.head p{color:var(--mut);margin-top:6px;line-height:1.7}
+.lock-btn{margin-left:auto;background:#1e293b;color:#fff;border:1px solid var(--line);padding:11px 17px;border-radius:999px;font-weight:900;cursor:pointer;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0 8px}
+.stat{background:linear-gradient(145deg,#18223f,var(--card));border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.stat .ico{font-size:30px}
+.stat .num{font-size:34px;font-weight:900;margin:4px 0}
+.stat .lbl{color:var(--mut);font-weight:700;font-size:14px}
+.stat.total{border-top:5px solid #38bdf8}.stat.pend{border-top:5px solid var(--amber)}.stat.done{border-top:5px solid var(--acc)}
+.stat.money{border-top:5px solid var(--gold)}.stat.money .num{color:var(--gold)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 4px}
+.tab{background:#0b1020;color:var(--mut);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:900;cursor:pointer;font-size:15px}
+.tab.sel{background:var(--acc);color:#04120a;border-color:var(--acc)}
+.search{flex:1;min-width:200px;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:#0b1020;color:#fff;font-size:16px;outline:none}
+.search:focus{border-color:var(--acc)}
+.list{display:grid;gap:16px;margin-top:18px}
+.order{background:linear-gradient(145deg,#18223f,var(--card));border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:18px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.order.done{border-left-color:var(--acc);opacity:.85}
+.order-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.serial{background:#0b1020;border:1px solid var(--line);color:var(--mut);font-weight:900;padding:5px 12px;border-radius:999px;font-size:14px}
+.pkg{font-size:21px;font-weight:900}
+.price{color:var(--gold);font-size:21px;font-weight:900}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:8px 14px;border-radius:999px;font-weight:900;font-size:14px}
+.badge-pending{color:#451a03;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 0 0 4px rgba(245,158,11,.16),0 8px 20px rgba(245,158,11,.28);animation:pulse 1.8s ease-in-out infinite}
+.badge-done{color:#04120a;background:linear-gradient(135deg,#86efac,#22c55e);box-shadow:0 8px 20px rgba(34,197,94,.22)}
+.badge .ico{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.55);font-size:15px}
+.badge-pending .ico{animation:spin 2.4s linear infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.badge,.badge .ico{animation:none}}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{background:#0b1020;border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+.cell small{display:block;color:var(--mut);margin-bottom:4px}
+.cell b{word-break:break-all}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;cursor:pointer;padding:11px 17px;border-radius:999px;font-weight:900;font-size:15px}
+.done-btn{background:var(--acc);color:#04120a}
+.undo-btn,.copy-btn{background:#1e293b;color:#fff;border:1px solid var(--line)}
+.del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.55)}
+.empty{text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:46px 20px;margin-top:22px;color:var(--mut)}
+.empty .big{font-size:58px;margin-bottom:12px}
+.empty h2{color:#fff;margin-bottom:8px}
+.note{color:var(--mut);font-size:14px;margin-top:22px;line-height:1.8;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:14px 16px}
+.note b{color:#fde68a}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 16px;text-align:center;color:var(--mut);line-height:1.9}
+.gate{position:fixed;inset:0;z-index:100;background:rgba(5,8,18,.94);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.gate-box{width:100%;max-width:400px;background:linear-gradient(145deg,#18223f,var(--card));border:1px solid var(--line);border-radius:22px;padding:34px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.gate-box .shield{font-size:56px}
+.gate-box h2{font-size:26px;margin:10px 0 6px}
+.gate-box p{color:var(--mut);line-height:1.7;margin-bottom:18px}
+.gate-box input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0b1020;color:#fff;font-size:17px;text-align:center;outline:none}
+.gate-box input:focus{border-color:var(--acc)}
+.gate-box .enter{width:100%;margin-top:14px;background:var(--acc);color:#04120a;padding:15px;border-radius:14px;font-size:17px}
+.gate-err{color:#fca5a5;font-weight:800;min-height:22px;margin-top:12px}
+.gate-box .back{display:inline-block;margin-top:8px;color:var(--mut);font-size:14px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--acc);color:#04120a;font-weight:900;padding:12px 22px;border-radius:999px;transition:.25s;opacity:0;z-index:120}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div class="shield">🛡️</div>
+    <h2>Admin Panel</h2>
+    <p>Pakhi Top Up-এর অর্ডার দেখতে<br>Admin Password দাও।</p>
+    <input id="passInput" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="enter" id="enterBtn" type="button">🔓 ঢোকো</button>
+    <div class="gate-err" id="gateErr"></div>
+    <a class="back" href="index.html">← টপ আপ পেজে ফিরে যাও</a>
+  </div>
+</div>
+
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="index.html">🐦 Pakhi <span>Top Up</span></a>
+  <nav>
+    <a href="index.html">টপ আপ</a>
+    <a href="index.html#how">কীভাবে অর্ডার করবে</a>
+    <a href="pending.html">Pending List</a>
+    <a class="active" href="admin.html">🛡️ Admin</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1>🛡️ Admin Panel</h1>
+      <p>সব টপ আপ অর্ডার একসাথে — কে UID দিয়েছে, কোন প্যাকেজ, কত টাকা, কোন মাধ্যমে পেমেন্ট আর Transaction ID কী, সব এখানে দেখা যাবে।</p>
+    </div>
+    <button class="lock-btn" id="lockBtn" type="button">🔒 Lock করো</button>
+  </div>
+
+  <section class="stats" aria-label="অর্ডারের হিসাব">
+    <div class="stat total"><div class="ico">🧾</div><div class="num" id="stTotal">0</div><div class="lbl">মোট অর্ডার</div></div>
+    <div class="stat pend"><div class="ico">⏳</div><div class="num" id="stPending">0</div><div class="lbl">Pending অর্ডার</div></div>
+    <div class="stat done"><div class="ico">✅</div><div class="num" id="stDone">0</div><div class="lbl">সম্পন্ন (Done)</div></div>
+    <div class="stat money"><div class="ico">💰</div><div class="num" id="stMoney">৳0</div><div class="lbl">মোট টাকার অর্ডার</div></div>
+    <div class="stat money"><div class="ico">⏳</div><div class="num" id="stPendingMoney">৳0</div><div class="lbl">Pending টাকা</div></div>
+    <div class="stat money"><div class="ico">✅</div><div class="num" id="stDoneMoney">৳0</div><div class="lbl">Done টাকা</div></div>
+  </section>
+
+  <div class="toolbar">
+    <button class="tab sel" type="button" data-filter="all">সব অর্ডার</button>
+    <button class="tab" type="button" data-filter="Pending">⏳ Pending</button>
+    <button class="tab" type="button" data-filter="Done">✅ Done</button>
+    <input class="search" id="search" type="text" placeholder="🔎 UID / TrxID / প্যাকেজ দিয়ে খোঁজো">
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" style="display:none">
+    <div class="big">📭</div>
+    <h2 id="emptyTitle">এখন কোনো অর্ডার নেই</h2>
+    <p id="emptyText">কেউ টপ আপ পেজ থেকে অর্ডার নিশ্চিত করলে সেটা এখানে দেখাবে।</p>
+  </div>
+
+  <p class="note">⚠️ <b>জরুরি কথা:</b> এই Admin Panel-এর অর্ডার শুধু <b>এই ব্রাউজারেই</b> সেভ থাকে (localStorage)। অন্য ফোন/ব্রাউজার থেকে কাস্টমার অর্ডার করলে সেটা এখানে দেখা যাবে না — সবার অর্ডার একসাথে দেখতে হলে অনলাইন ডাটাবেস/সার্ভার লাগবে। আর এই Password শুধু সাধারণ গেট, আসল নিরাপত্তা নয় — ওয়েবসাইটের কোড দেখলে যে কেউ এটা বাইপাস করতে পারে। Transaction ID আসল কিনা সেটাও সাইট যাচাই করতে পারে না; bKash/Nagad-এ নিজে মিলিয়ে তারপর Done করো।</p>
+  <p class="note">🔑 Password বদলাতে চাইলে এই বাটনে চাপ দাও। <button class="copy-btn" id="changePassBtn" type="button">Password বদলাও</button></p>
+</main>
+<footer>Pakhi Top Up — MD Sajib Mia<br>Made by MD Sajib Mia</footer>
+<div class="toast" id="toast">কপি হয়েছে ✅</div>
+
+<script>
+var KEY='pakhiTopupOrders';
+var PASS_KEY='pakhiAdminPass';
+var DEFAULT_PASS='pakhi123';
+var filter='all';
+
+function loadOrders(){try{var o=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(o)?o:[];}catch(e){return[];}}
+function saveOrders(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function getPass(){try{return localStorage.getItem(PASS_KEY)||DEFAULT_PASS;}catch(e){return DEFAULT_PASS;}}
+function fmtTime(iso){var d=new Date(iso);if(isNaN(d.getTime()))return iso||'—';return d.toLocaleString('bn-BD',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});}
+function money(n){return '৳'+Number(n||0).toLocaleString('en-IN');}
+function toast(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1600);}
+function copyText(text){
+  function done(){toast();}
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}
+  else fallback();
+}
+function cell(label,value){var div=document.createElement('div');div.className='cell';var s=document.createElement('small');s.textContent=label;var b=document.createElement('b');b.textContent=(value===undefined||value===null||value==='')?'—':String(value);div.appendChild(s);div.appendChild(b);return div;}
+
+function render(){
+  var orders=loadOrders();
+  var pending=orders.filter(function(o){return o.status!=='Done';});
+  var done=orders.filter(function(o){return o.status==='Done';});
+  function sum(arr){return arr.reduce(function(a,o){return a+(Number(o.price)||0);},0);}
+  document.getElementById('stTotal').textContent=orders.length;
+  document.getElementById('stPending').textContent=pending.length;
+  document.getElementById('stDone').textContent=done.length;
+  document.getElementById('stMoney').textContent=money(sum(orders));
+  document.getElementById('stPendingMoney').textContent=money(sum(pending));
+  document.getElementById('stDoneMoney').textContent=money(sum(done));
+
+  var q=document.getElementById('search').value.trim().toLowerCase();
+  var shown=orders.filter(function(o){
+    if(filter==='Pending'&&o.status==='Done')return false;
+    if(filter==='Done'&&o.status!=='Done')return false;
+    if(q){
+      var hay=[o.uid,o.trxid,o.packageName,o.payment].join(' ').toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
+  });
+
+  var list=document.getElementById('list'),empty=document.getElementById('empty');
+  list.textContent='';
+  empty.style.display=shown.length?'none':'block';
+  if(!shown.length){
+    document.getElementById('emptyTitle').textContent=orders.length?'এই খোঁজে কোনো অর্ডার পাওয়া যায়নি':'এখন কোনো অর্ডার নেই';
+    document.getElementById('emptyText').textContent=orders.length?'অন্য UID / TrxID দিয়ে খুঁজে দেখো, অথবা “সব অর্ডার” ট্যাবে যাও।':'কেউ টপ আপ পেজ থেকে অর্ডার নিশ্চিত করলে সেটা এখানে দেখাবে।';
+  }
+
+  shown.forEach(function(order,idx){
+    var isDone=order.status==='Done';
+    var card=document.createElement('article');card.className='order'+(isDone?' done':'');
+    var top=document.createElement('div');top.className='order-top';
+    var serial=document.createElement('span');serial.className='serial';serial.textContent='অর্ডার #'+(idx+1);
+    var pkg=document.createElement('div');pkg.className='pkg';pkg.textContent='💎 '+(order.packageName||'প্যাকেজ');
+    var price=document.createElement('div');price.className='price';price.textContent=money(order.price);
+    var badge=document.createElement('span');badge.className='badge '+(isDone?'badge-done':'badge-pending');
+    var ico=document.createElement('span');ico.className='ico';ico.textContent=isDone?'✓':'⏳';
+    var bt=document.createElement('span');bt.textContent=isDone?'সম্পন্ন (Done)':'অপেক্ষমাণ (Pending)';
+    badge.appendChild(ico);badge.appendChild(bt);
+    top.appendChild(serial);top.appendChild(pkg);top.appendChild(price);top.appendChild(badge);
+
+    var rows=document.createElement('div');rows.className='rows';
+    rows.appendChild(cell('Player UID',order.uid));
+    rows.appendChild(cell('প্যাকেজ',order.packageName));
+    rows.appendChild(cell('দাম',money(order.price)));
+    rows.appendChild(cell('পেমেন্ট মাধ্যম',order.payment));
+    rows.appendChild(cell('Transaction ID (TrxID)',order.trxid));
+    rows.appendChild(cell('অর্ডারের সময়',fmtTime(order.time)));
+    rows.appendChild(cell('স্ট্যাটাস',isDone?'Done':'Pending'));
+
+    var actions=document.createElement('div');actions.className='actions';
+    var toggle=document.createElement('button');toggle.type='button';toggle.className=isDone?'undo-btn':'done-btn';
+    toggle.textContent=isDone?'↩️ আবার Pending করো':'✅ সম্পন্ন (Done) করো';
+    toggle.onclick=function(){var all=loadOrders();all.forEach(function(o){if(o.id===order.id)o.status=isDone?'Pending':'Done';});saveOrders(all);render();};
+    var copyUid=document.createElement('button');copyUid.type='button';copyUid.className='copy-btn';copyUid.textContent='📋 UID কপি';
+    copyUid.onclick=function(){copyText(String(order.uid||''));};
+    var copyTrx=document.createElement('button');copyTrx.type='button';copyTrx.className='copy-btn';copyTrx.textContent='📋 TrxID কপি';
+    copyTrx.onclick=function(){copyText(String(order.trxid||''));};
+    var del=document.createElement('button');del.type='button';del.className='del-btn';del.textContent='🗑️ মুছে ফেলো';
+    del.onclick=function(){if(!confirm('এই অর্ডারটা মুছে ফেলবে?'))return;saveOrders(loadOrders().filter(function(o){return o.id!==order.id;}));render();};
+    actions.appendChild(toggle);actions.appendChild(copyUid);actions.appendChild(copyTrx);actions.appendChild(del);
+
+    card.appendChild(top);card.appendChild(rows);card.appendChild(actions);list.appendChild(card);
+  });
+}
+
+var gate=document.getElementById('gate');
+function unlock(){gate.classList.add('hidden');try{sessionStorage.setItem('pakhiAdminUnlocked','1');}catch(e){}render();}
+function tryEnter(){
+  var v=document.getElementById('passInput').value;
+  if(v===getPass()){document.getElementById('gateErr').textContent='';unlock();}
+  else{document.getElementById('gateErr').textContent='❌ Password ভুল হয়েছে, আবার চেষ্টা করো।';}
+}
+document.getElementById('enterBtn').onclick=tryEnter;
+document.getElementById('passInput').addEventListener('keydown',function(e){if(e.key==='Enter')tryEnter();});
+document.getElementById('lockBtn').onclick=function(){
+  try{sessionStorage.removeItem('pakhiAdminUnlocked');}catch(e){}
+  document.getElementById('passInput').value='';
+  gate.classList.remove('hidden');
+  document.getElementById('passInput').focus();
+};
+document.getElementById('changePassBtn').onclick=function(){
+  var old=prompt('আগের Password দাও:');
+  if(old===null)return;
+  if(old!==getPass()){alert('❌ আগের Password ভুল।');return;}
+  var np=prompt('নতুন Password দাও:');
+  if(np===null)return;
+  np=np.trim();
+  if(np.length<4){alert('⚠️ Password কমপক্ষে ৪ অক্ষরের দাও।');return;}
+  try{localStorage.setItem(PASS_KEY,np);}catch(e){}
+  alert('✅ Password বদলে গেছে। নতুন Password: '+np);
+};
+
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.onclick=function(){
+    filter=tab.getAttribute('data-filter');
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('sel',t===tab);});
+    render();
+  };
+});
+document.getElementById('search').addEventListener('input',render);
+window.addEventListener('storage',function(e){if(e.key===KEY)render();});
+
+var unlocked=false;
+try{unlocked=sessionStorage.getItem('pakhiAdminUnlocked')==='1';}catch(e){}
+if(unlocked){gate.classList.add('hidden');}
+else{document.getElementById('passInput').focus();}
+render();
+</script>
+</body>
+</html>
