@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
   <a class="logo" href="#">🐦 Pakhi <span>Top Up</span></a>
   <nav>
     <a href="#order">টপ আপ</a><a href="#how">কীভাবে অর্ডার করবে</a>
-    <a class="support" id="supportBtn" href="#" target="_blank" rel="noopener">💬 সাপোর্ট</a>
+    
   </nav>
 </div></header>
 
@@ -241,7 +241,6 @@ function update(){
   document.getElementById('sumPay').textContent=payMethod;
   document.getElementById('sumTrx').textContent=trx||'—';
   document.getElementById('sumTotal').textContent='৳'+(sel?sel.p:0);
-  document.getElementById('supportBtn').href='https://wa.me/'+OWNER.whatsapp;
 }
 ['uid','trxid'].forEach(function(id){
   document.getElementById(id).addEventListener('input',update);
