@@ -99,7 +99,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
   <section class="game-card">
     <div class="game-ico">🔥</div>
     <div><h2>Free Fire Diamond Top Up (BD)</h2><p>UID টপ আপ — ডায়মন্ড সরাসরি তোমার অ্যাকাউন্টে যাবে।</p></div>
-    <div class="price-from">শুরু মাত্র<br><b>৳25</b></div>
+    <div class="price-from">শুরু মাত্র<br><b>৳30</b></div>
   </section>
 
   <div class="layout" id="order">
@@ -108,14 +108,12 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
         <h3><span class="num">1</span> তোমার Player UID দাও</h3>
         <label for="uid">Free Fire UID</label>
         <input id="uid" type="text" inputmode="numeric" placeholder="যেমন: 1234567890" autocomplete="off">
-        <label for="ign">ইন-গেম নাম (ঐচ্ছিক)</label>
-        <input id="ign" type="text" placeholder="তোমার গেমের নাম" autocomplete="off">
         <div class="verify" id="verifyBox">UID লিখলে এখানে যাচাই দেখাবে। গেমে প্রোফাইলে নামের নিচের নম্বরটাই UID — দুইবার মিলিয়ে নাও।</div>
         <p class="hint">ভুল UID দিলে ডায়মন্ড অন্য অ্যাকাউন্টে চলে যেতে পারে। পাসওয়ার্ড/OTP কখনো চাওয়া হবে না, কাউকে দিও না।</p>
       </section>
 
       <section class="step">
-        <h3><span class="num">2</span> ডায়মন্ড প্যাকেজ বেছে নাও</h3>
+        <h3><span class="num">2</span> ডায়মন্ড / মেম্বারশিপ প্যাকেজ বেছে নাও</h3>
         <div class="grid" id="pkgs"></div>
         <p class="small-note">দাম উদাহরণ হিসেবে দেওয়া — অর্ডারের সময় মেসেজে আসল দাম নিশ্চিত করে নিও।</p>
       </section>
@@ -191,8 +189,11 @@ var OWNER = {
 };
 // দাম উদাহরণ (BDT)
 var PACKAGES = [
-  {d:25,p:25},{d:50,p:45},{d:115,p:85,tag:"জনপ্রিয়"},{d:240,p:170},
-  {d:355,p:250},{d:480,p:335},{d:610,p:420,tag:"সেরা অফার"},{d:1240,p:830}
+  {d:25,p:30},{d:50,p:50},{d:115,p:90,tag:"জনপ্রিয়"},{d:240,p:175},
+  {d:355,p:255},{d:480,p:340},{d:610,p:425,tag:"সেরা অফার"},{d:1240,p:835},
+  {name:"Weekly Lite",p:46,icon:"🎟️"},
+  {name:"Weekly Membership",p:163,icon:"👑",tag:"জনপ্রিয়"},
+  {name:"Monthly Membership",p:800,icon:"🏆",tag:"সেরা অফার"}
 ];
 // =======================================
 var sel=null, payMethod="bKash";
@@ -201,7 +202,7 @@ PACKAGES.forEach(function(pk,i){
   var div=document.createElement('div');
   div.className='pkg'; div.id='pkg'+i;
   div.innerHTML=(pk.tag?'<span class="tag">'+pk.tag+'</span>':'')+
-    '<div class="dia">💎</div><div class="amt">'+pk.d+' Diamond</div><div class="price">৳'+pk.p+'</div>';
+    '<div class="dia">'+(pk.icon||'💎')+'</div><div class="amt">'+(pk.name||(pk.d+' Diamond'))+'</div><div class="price">৳'+pk.p+'</div>';
   div.onclick=function(){selectPkg(i);};
   pkgsEl.appendChild(div);
 });
@@ -224,15 +225,13 @@ document.getElementById('payNagad').onclick=function(){setPay("Nagad");};
 
 function orderText(){
   var uid=document.getElementById('uid').value.trim();
-  var ign=document.getElementById('ign').value.trim();
   var trx=document.getElementById('trxid').value.trim();
-  if(!sel) return 'আগে একটা ডায়মন্ড প্যাকেজ বেছে নাও।';
+  if(!sel) return 'আগে একটা প্যাকেজ বেছে নাও।';
   var lines=[
     'আসসালামু আলাইকুম! Pakhi Top Up থেকে Free Fire ডায়মন্ড টপ আপ করতে চাই।',
-    'প্যাকেজ: '+sel.d+' Diamond — ৳'+sel.p,
+    'প্যাকেজ: '+(sel.name||(sel.d+' Diamond'))+' — ৳'+sel.p,
     'UID: '+(uid||'(UID লেখো)')
   ];
-  if(ign) lines.push('ইন-গেম নাম: '+ign);
   lines.push('পেমেন্ট: '+payMethod+' Send Money — TrxID: '+(trx||'(TrxID বসাও)'));
   return lines.join('\n');
 }
@@ -248,7 +247,7 @@ function update(){
     box.textContent='UID লিখলে এখানে যাচাই দেখাবে। গেমে প্রোফাইলে নামের নিচের নম্বরটাই UID — দুইবার মিলিয়ে নাও।';
   }
   document.getElementById('sumUid').textContent=uid||'—';
-  document.getElementById('sumPkg').textContent=sel?(sel.d+' Diamond'):'বেছে নাও';
+  document.getElementById('sumPkg').textContent=sel?(sel.name||(sel.d+' Diamond')):'বেছে নাও';
   document.getElementById('sumPay').textContent=payMethod;
   document.getElementById('sumTrx').textContent=trx||'—';
   document.getElementById('sumTotal').textContent='৳'+(sel?sel.p:0);
@@ -258,7 +257,7 @@ function update(){
   document.getElementById('waBtn').href=link;
   document.getElementById('supportBtn').href='https://wa.me/'+OWNER.whatsapp;
 }
-['uid','ign','trxid'].forEach(function(id){
+['uid','trxid'].forEach(function(id){
   document.getElementById(id).addEventListener('input',update);
 });
 function toast(){
