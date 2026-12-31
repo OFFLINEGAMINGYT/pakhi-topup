@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pending List — Pakhi Top Up</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif}
+:root{--bg:#0b1020;--card:#151c33;--line:#263157;--txt:#eef2ff;--mut:#a7b3d6;--acc:#22c55e;--gold:#fbbf24;--amber:#f59e0b}
+body{background:radial-gradient(circle at 90% 0,rgba(245,158,11,.14),transparent 34%),var(--bg);color:var(--txt);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px}
+.logo{font-size:22px;font-weight:900}.logo span{color:var(--acc)}
+nav{margin-left:auto;display:flex;gap:18px;font-size:15px;color:var(--mut);flex-wrap:wrap}
+nav a:hover,nav a.active{color:#fff}
+nav a.active{color:var(--gold);font-weight:900}
+.wrap{max-width:1100px;margin:auto;padding:26px 16px 50px}
+.head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.head h1{font-size:clamp(28px,5vw,42px)}
+.head p{color:var(--mut);margin-top:6px}
+.count{margin-left:auto;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.55);color:#fde68a;font-weight:900;padding:10px 16px;border-radius:999px}
+.list{display:grid;gap:16px;margin-top:22px}
+.order{background:linear-gradient(145deg,#18223f,var(--card));border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:18px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.order.done{border-left-color:var(--acc);opacity:.82}
+.order-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.pkg{font-size:21px;font-weight:900}
+.price{color:var(--gold);font-size:21px;font-weight:900}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:8px 14px;border-radius:999px;font-weight:900;font-size:14px}
+.badge-pending{color:#451a03;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 0 0 4px rgba(245,158,11,.16),0 8px 20px rgba(245,158,11,.28);animation:pulse 1.8s ease-in-out infinite}
+.badge-done{color:#04120a;background:linear-gradient(135deg,#86efac,#22c55e);box-shadow:0 8px 20px rgba(34,197,94,.22)}
+.badge .ico{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.55);font-size:15px}
+.badge-pending .ico{animation:spin 2.4s linear infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.badge,.badge .ico{animation:none}}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cell{background:#0b1020;border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+.cell small{display:block;color:var(--mut);margin-bottom:4px}
+.cell b{word-break:break-all}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;cursor:pointer;padding:11px 17px;border-radius:999px;font-weight:900;font-size:15px}
+.done-btn{background:var(--acc);color:#04120a}
+.undo-btn{background:#1e293b;color:#fff;border:1px solid var(--line)}
+.del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.55)}
+.empty{text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:46px 20px;margin-top:22px;color:var(--mut)}
+.empty .big{font-size:58px;margin-bottom:12px}
+.empty h2{color:#fff;margin-bottom:8px}
+.empty a{display:inline-block;margin-top:18px;background:var(--acc);color:#04120a;font-weight:900;padding:12px 20px;border-radius:999px}
+.note{color:var(--mut);font-size:14px;margin-top:18px;line-height:1.7}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 16px;text-align:center;color:var(--mut);line-height:1.9}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="index.html">🐦 Pakhi <span>Top Up</span></a>
+  <nav>
+    <a href="index.html">টপ আপ</a>
+    <a href="index.html#how">কীভাবে অর্ডার করবে</a>
+    <a class="active" href="pending.html">Pending List</a>
+  </nav>
+</div><p style="text-align:center;font-weight:700">⏳ অর্ডার Pending আছে। আপনার Transaction ID-র সাথে মিলে গেলে আপনার আইডিতে Diamond চলে যাবে।</p></header>
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1>⏳ Pending List</h1>
+      <p>অর্ডার নিশ্চিত করলেই সেটা এখানে Pending হিসেবে দেখাবে।</p>
+    </div>
+    <div class="count" id="count">⏳ Pending: 0</div>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" style="display:none">
+    <div class="big">📭</div>
+    <h2>এখন কোনো অর্ডার নেই</h2>
+    <p>টপ আপ পেজ থেকে অর্ডার নিশ্চিত করলে সেটা এখানে আসবে।</p>
+    <a href="index.html">টপ আপ করো →</a>
+  </div>
+  <p class="note">ℹ️ এই তালিকা এই ব্রাউজারেই সেভ থাকে (localStorage)। অন্য ফোন/ব্রাউজারে এই অর্ডার দেখা যাবে না।</p>
+</main>
+<footer>Pakhi Top Up — MD Sajib Mia<br>Made by MD Sajib Mia</footer>
+<script>
+var KEY='pakhiTopupOrders';
+function loadOrders(){try{var o=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(o)?o:[];}catch(e){return[];}}
+function saveOrders(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function fmtTime(iso){var d=new Date(iso);if(isNaN(d.getTime()))return iso||'—';return d.toLocaleString('bn-BD',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});}
+function cell(label,value){var div=document.createElement('div');div.className='cell';var s=document.createElement('small');s.textContent=label;var b=document.createElement('b');b.textContent=(value===undefined||value===null||value==='')?'—':String(value);div.appendChild(s);div.appendChild(b);return div;}
+function render(){
+  var orders=loadOrders(),list=document.getElementById('list'),empty=document.getElementById('empty');
+  var pc=orders.filter(function(o){return o.status!=='Done';}).length;
+  document.getElementById('count').textContent='⏳ Pending: '+pc;
+  list.textContent='';empty.style.display=orders.length?'none':'block';
+  orders.forEach(function(order){
+    var done=order.status==='Done';
+    var card=document.createElement('article');card.className='order'+(done?' done':'');
+    var top=document.createElement('div');top.className='order-top';
+    var pkg=document.createElement('div');pkg.className='pkg';pkg.textContent='💎 '+(order.packageName||'প্যাকেজ');
+    var price=document.createElement('div');price.className='price';price.textContent='৳'+(order.price||0);
+    var badge=document.createElement('span');badge.className='badge '+(done?'badge-done':'badge-pending');
+    var ico=document.createElement('span');ico.className='ico';ico.textContent=done?'✓':'⏳';
+    var bt=document.createElement('span');bt.textContent=done?'সম্পন্ন (Done)':'অপেক্ষমাণ (Pending)';
+    badge.appendChild(ico);badge.appendChild(bt);
+    top.appendChild(pkg);top.appendChild(price);top.appendChild(badge);
+    var rows=document.createElement('div');rows.className='rows';
+    rows.appendChild(cell('Player UID',order.uid));
+    rows.appendChild(cell('প্যাকেজ',order.packageName));
+    rows.appendChild(cell('দাম','৳'+(order.price||0)));
+    rows.appendChild(cell('পেমেন্ট মাধ্যম',order.payment));
+    rows.appendChild(cell('Transaction ID (TrxID)',order.trxid));
+    rows.appendChild(cell('অর্ডারের সময়',fmtTime(order.time)));
+    rows.appendChild(cell('স্ট্যাটাস',done?'Done':'Pending'));
+    var actions=document.createElement('div');actions.className='actions';
+    var toggle=document.createElement('button');toggle.type='button';toggle.className=done?'undo-btn':'done-btn';
+    toggle.textContent=done?'↩️ আবার Pending করো':'✅ সম্পন্ন (Done) করো';
+    toggle.onclick=function(){var all=loadOrders();all.forEach(function(o){if(o.id===order.id)o.status=done?'Pending':'Done';});saveOrders(all);render();};
+    var del=document.createElement('button');del.type='button';del.className='del-btn';del.textContent='🗑️ মুছে ফেলো';
+    del.onclick=function(){if(!confirm('এই অর্ডারটা মুছে ফেলবে?'))return;saveOrders(loadOrders().filter(function(o){return o.id!==order.id;}));render();};
+    actions.appendChild(toggle);actions.appendChild(del);
+    card.appendChild(top);card.appendChild(rows);card.appendChild(actions);list.appendChild(card);
+  });
+}
+render();
+window.addEventListener('storage',function(e){if(e.key===KEY)render();});
+</script>
+</body>
+</html>

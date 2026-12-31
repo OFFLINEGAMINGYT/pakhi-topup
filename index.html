@@ -34,7 +34,7 @@ nav a:hover{color:#fff}
 .game-card h2{font-size:24px}.game-card p{color:var(--mut);margin-top:5px}
 .price-from{margin-left:auto;text-align:right}.price-from b{color:var(--gold);font-size:24px}
 .layout{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
-@media(max-width:860px){.layout{grid-template-columns:1fr}nav a:not(.support){display:none}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}nav a[href="#how"]{display:none}}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
 .step h3{font-size:19px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
 .num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#04120a;display:grid;place-items:center;font-weight:900;flex:0 0 30px}
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 16px;text-a
 <header class="topbar"><div class="topbar-in">
   <a class="logo" href="#">🐦 Pakhi <span>Top Up</span></a>
   <nav>
-    <a href="#order">টপ আপ</a><a href="#how">কীভাবে অর্ডার করবে</a>
+    <a href="#order">টপ আপ</a><a href="#how">কীভাবে অর্ডার করবে</a><a href="pending.html">Pending List</a>
     
   </nav>
 </div></header>
@@ -270,8 +270,34 @@ document.getElementById('confirmBtn').onclick=function(){
     box.textContent='⚠️ আগে UID, প্যাকেজ আর TrxID সব বসাও।';
     return;
   }
+  var order={
+    id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    uid:uid,
+    packageName:(sel.name||(sel.d+' Diamond')),
+    price:sel.p,
+    payment:payMethod,
+    trxid:trx,
+    time:new Date().toISOString(),
+    status:'Pending'
+  };
+  try{
+    var orders=JSON.parse(localStorage.getItem('pakhiTopupOrders')||'[]');
+    if(!Array.isArray(orders)) orders=[];
+    orders.unshift(order);
+    localStorage.setItem('pakhiTopupOrders',JSON.stringify(orders));
+  }catch(e){}
   box.className='verify ok';
-  box.innerHTML='✅ অর্ডার নিশ্চিত হয়েছে!<br>UID: '+uid+'<br>প্যাকেজ: '+(sel.name||(sel.d+' Diamond'))+' — ৳'+sel.p+'<br>পেমেন্ট: '+payMethod+'<br>TrxID: '+trx+'<br>পেমেন্ট যাচাই হলেই ডায়মন্ড পৌঁছে যাবে।';
+  box.textContent='';
+  var msg=document.createElement('div');
+  msg.textContent='✅ অর্ডার নিশ্চিত হয়েছে! Pending List-এ যোগ হয়েছে।';
+  var detail=document.createElement('div');
+  detail.textContent='UID: '+uid+' | প্যাকেজ: '+order.packageName+' — ৳'+sel.p+' | পেমেন্ট: '+payMethod+' | TrxID: '+trx;
+  var note=document.createElement('div');
+  note.textContent='পেমেন্ট যাচাই হলেই ডায়মন্ড পৌঁছে যাবে।';
+  var link=document.createElement('a');
+  link.href='pending.html'; link.textContent='Pending List দেখো →';
+  link.style.color='var(--gold)'; link.style.fontWeight='900';
+  box.appendChild(msg); box.appendChild(detail); box.appendChild(note); box.appendChild(link);
 };
 document.querySelectorAll('[data-copy]').forEach(function(btn){
   btn.onclick=function(e){e.stopPropagation();copyText(btn.getAttribute('data-copy'));};
