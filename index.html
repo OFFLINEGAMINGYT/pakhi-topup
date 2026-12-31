@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakhi Top Up — MD Sajib Mia</title>
+<meta name="description" content="Pakhi Top Up — MD Sajib Mia। Free Fire ডায়মন্ড টপ আপ, UID দিয়ে অর্ডার করো, bKash/Nagad পেমেন্ট।">
+<meta name="keywords" content="Pakhi Top Up, MD Sajib Mia, Free Fire diamond top up Bangladesh, ডায়মন্ড টপ আপ">
+<meta property="og:title" content="Pakhi Top Up — MD Sajib Mia">
+<meta property="og:description" content="Free Fire ডায়মন্ড টপ আপ — প্যাকেজ বেছে UID দাও, অর্ডার করো।">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{background:linear-gradient(160deg,#04120a 0%,#0a2e1a 45%,#123f24 100%);color:#eafff2;min-height:100vh;padding:20px 14px 48px}
+.wrap{max-width:880px;margin:0 auto}
+header{text-align:center;padding:28px 10px 8px}
+.badge{display:inline-block;background:rgba(46,204,113,.16);border:1px solid rgba(46,204,113,.5);color:#7dffb0;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.15;background:linear-gradient(90deg,#7dffb0,#2ecc71,#ffd93d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9e8cb;margin-top:10px;font-size:16px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(125,255,176,.22);border-radius:18px;padding:20px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{font-size:20px;margin-bottom:14px;color:#7dffb0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pkg{background:rgba(0,0,0,.28);border:2px solid rgba(125,255,176,.18);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;transition:.15s}
+.pkg:hover{border-color:#2ecc71;transform:translateY(-2px)}
+.pkg.sel{border-color:#ffd93d;background:rgba(255,217,61,.1);box-shadow:0 0 0 2px rgba(255,217,61,.35)}
+.pkg .dia{font-size:30px}
+.pkg .amt{font-size:20px;font-weight:800;margin-top:4px}
+.pkg .price{color:#ffd93d;font-weight:700;margin-top:4px}
+.note{font-size:13px;color:#9fd8b6;margin-top:12px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(125,255,176,.4);background:rgba(0,0,0,.35);color:#fff;font-size:16px;outline:none}
+input[type=text]:focus{border-color:#ffd93d}
+.selected{background:rgba(255,217,61,.1);border:1px dashed rgba(255,217,61,.6);border-radius:12px;padding:12px 14px;margin-top:16px;font-weight:600}
+.btn{display:block;width:100%;text-align:center;border:none;cursor:pointer;padding:15px;border-radius:14px;font-size:17px;font-weight:800;margin-top:14px;text-decoration:none}
+.btn-wa{background:#25d366;color:#04120a}
+.btn-ms{background:#0084ff;color:#fff}
+.btn-copy{background:rgba(255,255,255,.12);color:#eafff2;border:1px solid rgba(125,255,176,.4)}
+.btn:active{transform:scale(.99)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.pay{grid-template-columns:1fr}}
+.paybox{border-radius:14px;padding:16px;text-align:center;font-weight:700}
+.bkash{background:linear-gradient(135deg,#e2136e,#b30d55)}
+.nagad{background:linear-gradient(135deg,#f6921e,#d97706)}
+.paybox .num{font-size:20px;letter-spacing:1px;margin-top:6px;word-break:break-all}
+.paybox small{display:block;font-weight:500;opacity:.9;margin-top:4px}
+ol{padding-left:22px;line-height:1.9}
+ul{padding-left:20px;line-height:1.9}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid rgba(125,255,176,.35);background:rgba(0,0,0,.35);color:#eafff2;padding:12px;font-size:15px;margin-top:10px;resize:vertical}
+footer{text-align:center;color:#9fd8b6;font-size:13px;margin-top:28px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#2ecc71;color:#04120a;font-weight:800;padding:12px 22px;border-radius:999px;transition:.25s;opacity:0;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="badge">🔥 Free Fire Diamond Top Up</div>
+  <h1>Pakhi Top Up</h1>
+  <p class="sub">MD Sajib Mia-এর অফিসিয়াল টপ আপ শপ — প্যাকেজ বেছে UID দাও, অর্ডার করো!</p>
+</header>
+
+<section class="card">
+  <h2>💎 ডায়মন্ড প্যাকেজ বেছে নাও</h2>
+  <div class="grid" id="pkgs"></div>
+  <p class="note">⚠️ দামগুলো উদাহরণ (example) — মালিক চাইলে যেকোনো সময় দাম বদলাতে পারবেন। অর্ডারের আগে মেসেজে দাম নিশ্চিত করে নিও।</p>
+</section>
+
+<section class="card">
+  <h2>🛒 অর্ডার করো</h2>
+  <label for="uid">তোমার Free Fire UID</label>
+  <input type="text" id="uid" inputmode="numeric" placeholder="যেমন: 1234567890" autocomplete="off">
+  <label for="ign">ইন-গেম নাম (ঐচ্ছিক)</label>
+  <input type="text" id="ign" placeholder="তোমার গেমের নাম" autocomplete="off">
+  <div class="selected" id="selBox">আগে উপরে থেকে একটা প্যাকেজ বেছে নাও 👆</div>
+  <label for="msg">তোমার অর্ডার মেসেজ (অটো তৈরি)</label>
+  <textarea id="msg" readonly></textarea>
+  <button class="btn btn-copy" id="copyBtn">📋 মেসেজ কপি করো</button>
+  <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp-এ অর্ডার পাঠাও</a>
+  <a class="btn btn-ms" id="msBtn" href="#" target="_blank" rel="noopener">💙 Messenger-এ অর্ডার পাঠাও</a>
+  <p class="note">WhatsApp/Messenger নম্বর ও পেজ মালিক সেট করলেই বাটন সরাসরি সেখানে যাবে। ততদিন মেসেজ কপি করে পাঠিয়ে দাও।</p>
+</section>
+
+<section class="card">
+  <h2>💳 পেমেন্ট (bKash / Nagad)</h2>
+  <div class="pay">
+    <div class="paybox bkash">bKash (Personal)<div class="num" id="bkashNum">01XXXXXXXXX</div><small>নম্বরটি মালিক বসাবেন — Send Money করো</small></div>
+    <div class="paybox nagad">Nagad (Personal)<div class="num" id="nagadNum">01XXXXXXXXX</div><small>নম্বরটি মালিক বসাবেন — Send Money করো</small></div>
+  </div>
+  <p class="note">পেমেন্টের পর Transaction ID (TrxID) অর্ডার মেসেজে পাঠিয়ে দাও।</p>
+</section>
+
+<section class="card">
+  <h2>📝 কীভাবে অর্ডার করবে</h2>
+  <ol>
+    <li>উপরে থেকে ডায়মন্ড প্যাকেজ বেছে নাও।</li>
+    <li>তোমার Free Fire UID ঠিকমতো লেখো (ভুল UID দিলে ডায়মন্ড অন্য অ্যাকাউন্টে যাবে)।</li>
+    <li>bKash/Nagad-এ Send Money করে TrxID রাখো।</li>
+    <li>WhatsApp/Messenger-এ অর্ডার মেসেজ + TrxID পাঠাও।</li>
+    <li>নিশ্চিত হলেই ডায়মন্ড তোমার অ্যাকাউন্টে পৌঁছে যাবে।</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>🛡️ বিশ্বাস ও সতর্কতা</h2>
+  <ul>
+    <li>এই শপে কোনো অটো পেমেন্ট গেটওয়ে নেই — সব অর্ডার মেসেজে নিশ্চিত করা হয়।</li>
+    <li>তোমার পাসওয়ার্ড কখনো চাওয়া হবে না — শুধু UID লাগবে। পাসওয়ার্ড কাউকে দিও না।</li>
+    <li>UID ভুল দিলে দায় তোমার — পাঠানোর আগে দুইবার মিলিয়ে নাও।</li>
+    <li>দাম উদাহরণ হিসেবে দেওয়া; অর্ডারের সময় আসল দাম মেসেজে জানিয়ে দেওয়া হবে।</li>
+  </ul>
+</section>
+
+<footer>
+  Pakhi Top Up — MD Sajib Mia<br>
+  Made by MD Sajib Mia
+</footer>
+</div>
+<div class="toast" id="toast">কপি হয়েছে ✅</div>
+
+<script>
+// ===== মালিক এখানে নিজের তথ্য বসাবেন (owner settings) =====
+var OWNER = {
+  whatsapp: "",        // যেমন: "8801XXXXXXXXX" (দেশের কোডসহ, + ছাড়া)
+  messenger: "",       // যেমন: "your.page.username" (m.me/ এর পরের অংশ)
+  bkash: "01XXXXXXXXX",
+  nagad: "01XXXXXXXXX"
+};
+// দাম উদাহরণ (BDT) — মালিক বদলাতে পারবেন
+var PACKAGES = [
+  {d:25,p:25},{d:50,p:45},{d:115,p:85},{d:240,p:170},
+  {d:355,p:250},{d:480,p:335},{d:610,p:420},{d:1240,p:830}
+];
+// =========================================================
+
+var sel = null;
+var pkgsEl = document.getElementById('pkgs');
+PACKAGES.forEach(function(pk,i){
+  var div=document.createElement('div');
+  div.className='pkg'; div.id='pkg'+i;
+  div.innerHTML='<div class="dia">💎</div><div class="amt">'+pk.d+' Diamond</div><div class="price">৳'+pk.p+'</div>';
+  div.onclick=function(){ selectPkg(i); };
+  pkgsEl.appendChild(div);
+});
+document.getElementById('bkashNum').textContent=OWNER.bkash;
+document.getElementById('nagadNum').textContent=OWNER.nagad;
+
+function selectPkg(i){
+  sel=PACKAGES[i];
+  PACKAGES.forEach(function(_,j){document.getElementById('pkg'+j).classList.toggle('sel',j===i);});
+  update();
+}
+function orderText(){
+  var uid=document.getElementById('uid').value.trim();
+  var ign=document.getElementById('ign').value.trim();
+  if(!sel) return 'আগে একটা ডায়মন্ড প্যাকেজ বেছে নাও।';
+  var lines=[
+    'আসসালামু আলাইকুম! আমি Free Fire ডায়মন্ড টপ আপ করতে চাই।',
+    'প্যাকেজ: '+sel.d+' Diamond — ৳'+sel.p+' (উদাহরণ দাম)',
+    'UID: '+(uid||'(UID লেখো)')
+  ];
+  if(ign) lines.push('ইন-গেম নাম: '+ign);
+  lines.push('পেমেন্ট: bKash/Nagad — TrxID: ');
+  return lines.join('\n');
+}
+function update(){
+  var box=document.getElementById('selBox');
+  box.textContent = sel ? ('✅ বেছে নিয়েছো: '+sel.d+' Diamond — ৳'+sel.p) : 'আগে উপরে থেকে একটা প্যাকেজ বেছে নাও 👆';
+  var t=orderText();
+  document.getElementById('msg').value=t;
+  var enc=encodeURIComponent(t);
+  document.getElementById('waBtn').href = OWNER.whatsapp ? ('https://wa.me/'+OWNER.whatsapp+'?text='+enc) : ('https://wa.me/?text='+enc);
+  document.getElementById('msBtn').href = OWNER.messenger ? ('https://m.me/'+OWNER.messenger) : 'https://m.me/';
+}
+document.getElementById('uid').addEventListener('input',update);
+document.getElementById('ign').addEventListener('input',update);
+document.getElementById('copyBtn').onclick=function(){
+  var ta=document.getElementById('msg');
+  function done(){var toast=document.getElementById('toast');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done).catch(function(){ta.select();document.execCommand('copy');done();});}
+  else{ta.select();document.execCommand('copy');done();}
+};
+update();
+</script>
+</body>
+</html>
