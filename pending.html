@@ -40,7 +40,6 @@ nav a.active{color:var(--gold);font-weight:900}
 .cell b{word-break:break-all}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 button{border:0;cursor:pointer;padding:11px 17px;border-radius:999px;font-weight:900;font-size:15px}
-.del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.55)}
 .empty{text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:46px 20px;margin-top:22px;color:var(--mut)}
 .empty .big{font-size:58px;margin-bottom:12px}
 .empty h2{color:#fff;margin-bottom:8px}
@@ -106,11 +105,7 @@ function render(){
     rows.appendChild(cell('Transaction ID (TrxID)',order.trxid));
     rows.appendChild(cell('অর্ডারের সময়',fmtTime(order.time)));
     rows.appendChild(cell('স্ট্যাটাস','Pending'));
-    var actions=document.createElement('div');actions.className='actions';
-    var del=document.createElement('button');del.type='button';del.className='del-btn';del.textContent='🗑️ মুছে ফেলো';
-    del.onclick=function(){if(!confirm('এই অর্ডারটা মুছে ফেলবে?'))return;saveOrders(loadOrders().filter(function(o){return o.id!==order.id;}));render();};
-    actions.appendChild(del);
-    card.appendChild(top);card.appendChild(rows);card.appendChild(actions);list.appendChild(card);
+    card.appendChild(top);card.appendChild(rows);list.appendChild(card);
   });
 }
 render();

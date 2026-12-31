@@ -207,7 +207,16 @@ function render(){
     var copyTrx=document.createElement('button');copyTrx.type='button';copyTrx.className='copy-btn';copyTrx.textContent='📋 TrxID কপি';
     copyTrx.onclick=function(){copyText(String(order.trxid||''));};
     var del=document.createElement('button');del.type='button';del.className='del-btn';del.textContent='🗑️ মুছে ফেলো';
-    del.onclick=function(){if(!confirm('এই অর্ডারটা মুছে ফেলবে?'))return;saveOrders(loadOrders().filter(function(o){return o.id!==order.id;}));render();};
+    del.onclick=function(){
+      if(del.dataset.armed!=='1'){del.dataset.armed='1';del.textContent='⚠️ সত্যি মুছবে? আবার চাপ দাও';del.style.background='#ef4444';del.style.color='#fff';setTimeout(function(){if(document.body.contains(del)){del.dataset.armed='';del.textContent='🗑️ মুছে ফেলো';del.style.background='';del.style.color='';}},4000);return;}
+      var all=loadOrders(),pos=-1;
+      for(var i=0;i<all.length;i++){var o=all[i];
+        if(order.id&&o.id&&String(o.id)===String(order.id)){pos=i;break;}
+        if(!order.id&&String(o.uid||'')===String(order.uid||'')&&String(o.trxid||'')===String(order.trxid||'')&&String(o.time||'')===String(order.time||'')){pos=i;break;}
+      }
+      if(pos>-1)all.splice(pos,1);
+      saveOrders(all);render();
+    };
     actions.appendChild(copyUid);actions.appendChild(copyTrx);actions.appendChild(del);
 
     card.appendChild(top);card.appendChild(rows);card.appendChild(actions);list.appendChild(card);
